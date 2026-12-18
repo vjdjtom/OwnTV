@@ -21,4 +21,4 @@ jobs:
           if-no-files-found: error
       - name: Publish release asset
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release upload v3.0.1 $(find . -path "*/build/outputs/apk/*" -name "*.apk" | head -1) --clobber
+        run: APK=$(find . -path "*/build/outputs/apk/*" -name "*.apk" | head -1); gh release create v3.0.1 "$APK" --target megatom --title "MegaTom TV 3.0.1" --notes "APK validado Actions. Fonte GPL megatom. Sem fontes embutidas." || gh release upload v3.0.1 "$APK" --clobber
