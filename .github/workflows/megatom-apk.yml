@@ -11,9 +11,9 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: "25"}
       - name: Build debug APK
-        run: ./gradlew :app:assembleDebug --stacktrace
+        run: ./gradlew :app:assembleDebug --stacktrace && find . -path "*/build/outputs/apk/*" -name "*.apk" -print
       - uses: actions/upload-artifact@v4
         with:
           name: megatom-tv-debug-apk
-          path: "**/build/outputs/apk/debug/*.apk"
-          if-no-files-found: warn
+          path: "**/build/outputs/apk/**/*.apk"
+          if-no-files-found: error
