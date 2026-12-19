@@ -1,4 +1,14 @@
 package app.megatv.ui
+
+import androidx.compose.ui.viewinterop.AndroidView
+
+import androidx.compose.foundation.layout.height
+
+import androidx.compose.foundation.layout.fillMaxWidth
+
+import android.widget.VideoView
+
+import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
