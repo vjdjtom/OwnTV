@@ -248,7 +248,7 @@ if (megaShow.value) {
 app.megatv.ui.MegaTVPanel { megaShow.value = false }
 } else {
 androidx.tv.material3.Button(onClick = { megaShow.value = true }) {
-androidx.tv.material3.Text(androidx.compose.ui.res.stringResource(R.string.app_name))
+androidx.tv.material3.Text(androidx.compose.ui.res.stringResource(R.string.megatv_conta))
 } } }
 return@setContent;
             // First composition pass — splits "process start → Compose is running" from
