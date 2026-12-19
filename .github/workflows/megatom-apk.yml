@@ -9,7 +9,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: "3.0.12"
+      VERSION_NAME: "3.0.13"
       VERSION_CODE: "309"
     steps:
       - uses: actions/checkout@v4
@@ -24,4 +24,4 @@ jobs:
           if-no-files-found: error
       - name: Publish release assets
         env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create v3.0.12 --title "MegaTV TV 3.0.12" --notes "MegaTV Android TV" || true; find . -path "*/build/outputs/apk/*" -name "*.apk" -exec gh release upload v3.0.12 {} --clobber \;
+        run: gh release create v3.0.13 --title "MegaTV TV 3.0.13" --notes "MegaTV Android TV" || true; find . -path "*/build/outputs/apk/*" -name "*.apk" -exec gh release upload v3.0.13 {} --clobber \;

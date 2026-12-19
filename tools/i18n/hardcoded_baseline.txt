@@ -6,6 +6,10 @@
 
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	<
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	{}
+3	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	\0
+1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	movie
+1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	x
+1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	·
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	\0
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	ADD
 1	app/src/main/java/tv/own/owntv/features/customize/BulkRenameDialogs.kt	PREFIX
@@ -36,6 +40,10 @@
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#BDBDBD
 1	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFEB3B
 2	app/src/main/java/tv/own/owntv/features/settings/VideoPlayerSettingsScreen.kt	#FFFFFF
+2	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	biblioteca
+2	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	esportes
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	inicio
+1	app/src/main/java/tv/own/owntv/features/shell/OwnTVShell.kt	tv
 1	app/src/main/java/tv/own/owntv/features/shell/components/MediaDetailsScreen.kt	\0
 1	app/src/main/java/tv/own/owntv/ui/components/ColorPicker.kt	#%06X
 1	app/src/main/java/tv/own/owntv/ui/components/TextInputDialog.kt	\0

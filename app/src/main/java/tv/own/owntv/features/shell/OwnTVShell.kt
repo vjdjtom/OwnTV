@@ -1365,7 +1365,8 @@ fun OwnTVShell(
                                 .focusGroup(),
                         ) }
 
-                        selectedSection == MainSection.HOME -> HomeScreen(
+                        selectedSection == MainSection.HOME -> app.megatv.ui.MegaTVTabScreen("inicio")
+                        selectedSection == MainSection.HOME && false -> HomeScreen(
                             vm = homeVm,
                             movieVm = movieVm,
                             seriesVm = seriesVm,
@@ -1466,7 +1467,8 @@ fun OwnTVShell(
                             modifier = Modifier.fillMaxSize(),
                         )
 
-                        selectedSection == MainSection.LIVE_TV && liveView == tv.own.owntv.core.settings.SettingsRepository.LiveView.GUIDE -> EpgScreen(
+                        selectedSection == MainSection.LIVE_TV && liveView == tv.own.owntv.core.settings.SettingsRepository.LiveView.GUIDE -> app.megatv.ui.MegaTVTabScreen("tv")
+                        selectedSection == MainSection.LIVE_TV && false -> EpgScreen(
                             onPlayChannel = guidePlayChannel,
                             onPlayCatchup = guidePlayCatchup,
                             onAddEpg = { openEpgAdd = true; onSelectSection(MainSection.SETTINGS) },
@@ -1492,7 +1494,8 @@ fun OwnTVShell(
                             modifier = Modifier.fillMaxSize(),
                         )
 
-                        selectedSection == MainSection.MOVIES -> MoviesScreen(
+                        selectedSection == MainSection.MOVIES -> app.megatv.ui.MegaTVTabScreen("biblioteca")
+                        selectedSection == MainSection.MOVIES && false -> MoviesScreen(
                             onFullscreen = { openFullscreen() },
                             onChildFocused = { focusedLayer = ShellLayer.CONTENT },
                             restoreFocus = restoreFocus,
@@ -1501,7 +1504,8 @@ fun OwnTVShell(
                             modifier = Modifier.fillMaxSize(),
                         )
 
-                        selectedSection == MainSection.SERIES -> SeriesScreen(
+                        selectedSection == MainSection.SERIES -> app.megatv.ui.MegaTVTabScreen("biblioteca")
+                        selectedSection == MainSection.SERIES && false -> SeriesScreen(
                             onFullscreen = { openFullscreen() },
                             onChildFocused = { focusedLayer = ShellLayer.CONTENT },
                             restoreFocus = restoreFocus,
@@ -1569,7 +1573,8 @@ fun OwnTVShell(
                             },
                         )
 
-                        selectedSection == MainSection.SPORTS -> tv.own.owntv.features.sports.SportsScreen(
+                        selectedSection == MainSection.SPORTS -> app.megatv.ui.MegaTVTabScreen("esportes")
+                        selectedSection == MainSection.SPORTS && false -> tv.own.owntv.features.sports.SportsScreen(
                             onPlayChannel = { ch, zap -> scope.launch { if (liveVm.ensurePlayingByIdAsync(ch.id, zap)) openFullscreen(MainSection.LIVE_TV) } },
                             onAddPlaylist = { onSelectSection(MainSection.SETTINGS) },
                             onChildFocused = { focusedLayer = ShellLayer.CONTENT },
@@ -1579,7 +1584,8 @@ fun OwnTVShell(
                             modifier = Modifier.fillMaxSize(),
                         )
 
-                        selectedSection == MainSection.EPG -> EpgScreen(
+                        selectedSection == MainSection.EPG -> app.megatv.ui.MegaTVTabScreen("esportes")
+                        selectedSection == MainSection.EPG && false -> EpgScreen(
                             onFullscreen = { openFullscreen() },
                             onPlayChannel = guidePlayChannel,
                             onPlayCatchup = guidePlayCatchup,
