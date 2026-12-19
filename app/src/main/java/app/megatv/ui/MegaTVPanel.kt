@@ -83,6 +83,7 @@ itens.forEach { item ->
         }
         Button(onClick = { mostrarVideo = !mostrarVideo }) { Text(stringResource(R.string.megatv_video)) }
             if (mostrarVideo) { Text(stringResource(R.string.megatv_video_tocando, posVideo, durVideo)); AndroidView(factory = { ctx -> VideoView(ctx).also { vv -> videoRef = vv; vv.setVideoURI(Uri.parse("https://megatom.app/brand/abertura-megatom.mp4")); vv.setOnPreparedListener { mp -> mp.isLooping = true; vv.start() }; vv.requestFocus() } }, modifier = Modifier.fillMaxWidth().height(220.dp)) }
+            MegaTVDownloads()
             Text(estado)
 Button(onClick = onClose) {
 Text(stringResource(R.string.megatv_fechar)) }
