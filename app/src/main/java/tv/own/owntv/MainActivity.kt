@@ -240,7 +240,17 @@ open class MainActivity : ComponentActivity() {
             return
         }
         Perf.stamp("db-probed") // main thread was blocked here: everything above is pre-composition
-        setContent { app.megatom.tv.MegaTomTvHome(); return@setContent;
+        setContent { app.megatom.tv.MegaTomTvHome()
+val megaShow = androidx.compose.runtime.remember {
+androidx.compose.runtime.mutableStateOf(false) }
+androidx.compose.foundation.layout.Box {
+if (megaShow.value) {
+app.megatv.ui.MegaTVPanel { megaShow.value = false }
+} else {
+androidx.compose.material3.Button(onClick = { megaShow.value = true }) {
+androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.app_name))
+} } }
+return@setContent;
             // First composition pass — splits "process start → Compose is running" from
             // "Compose is running → the destination's data arrived".
             // Deliberately a Unit-returning remember: the point is the side effect happening DURING
