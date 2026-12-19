@@ -247,8 +247,8 @@ androidx.compose.foundation.layout.Box {
 if (megaShow.value) {
 app.megatv.ui.MegaTVPanel { megaShow.value = false }
 } else {
-androidx.compose.material3.Button(onClick = { megaShow.value = true }) {
-androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.app_name))
+androidx.tv.material3.Button(onClick = { megaShow.value = true }) {
+androidx.tv.material3.Text(androidx.compose.ui.res.stringResource(R.string.app_name))
 } } }
 return@setContent;
             // First composition pass — splits "process start → Compose is running" from

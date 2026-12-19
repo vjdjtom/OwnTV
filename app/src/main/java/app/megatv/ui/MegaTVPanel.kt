@@ -2,7 +2,8 @@ package app.megatv.ui
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
+import androidx.tv.material3.*
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -23,9 +24,8 @@ estado = if (r == null) "" else r.codigo.toString() + r.corpo.take(600)
 } }
 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
 Text(stringResource(R.string.megatv_conta))
-OutlinedTextField(email, { email = it }, label = { Text(stringResource(R.string.megatv_email)) })
-OutlinedTextField(senha, { senha = it },
-label = { Text(stringResource(R.string.megatv_senha)) },
+Text(stringResource(R.string.megatv_email)); BasicTextField(email, { email = it })
+Text(stringResource(R.string.megatv_senha)); BasicTextField(senha, { senha = it },
 visualTransformation = PasswordVisualTransformation())
 
 Button(onClick = { chamar { MegaTVApi.login(email, senha) } }) {
