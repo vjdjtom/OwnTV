@@ -1,0 +1,20 @@
+name: MegaTV publish APK
+on:
+  push:
+    branches: [megatom]
+    paths: ['.github/workflows/megatom-publish.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar release 3.0.13
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 50514233939 -n megatv-tv-debug-apk -D apk
+          find apk -type f | sort
+          gh release upload v3.0.13 $(find apk -name '*.apk') --clobber || gh release create v3.0.13 $(find apk -name '*.apk') --title 'MegaTV 3.0.13' --notes 'MegaTV TV 3.0.13'
