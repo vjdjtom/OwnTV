@@ -5,6 +5,7 @@
 # Format: <count>\t<relative path>\t<content with \t/\n escaped>
 
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	<
+1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	https://megatom.app/brand/abertura-megatom.mp4
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	{}
 3	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	\0
 1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	movie
