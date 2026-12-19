@@ -343,12 +343,12 @@ return@setContent;
             LaunchedEffect(loadedProfileId != null) {
                 if (loadedProfileId != null) Perf.stamp("profile-id-loaded")
             }
-            val shouldShowProfileGate = profilesLoaded && tv.own.owntv.features.profiles.profileGateRequired(profiles)
+            val shouldShowProfileGate = false // MegaTV sem onboarding
             // Keep the pure launch policy in the actual composition path as well as in its unit
             // tests. The policy checks the Room list, active-id membership, and authentication as
             // one decision; a future branch must not accidentally make the shell depend on only
             // one of the asynchronous inputs again.
-            val gateRequired = false // MegaTV: sem onboarding/setup, abre direto na home
+            val gateRequired = false // MegaTV sem onboarding
             val authenticatedForActiveProfile = loadedProfileId != null &&
                 authenticatedProfileId == loadedProfileId
             val shellReady = tv.own.owntv.features.profiles.shellMayCompose(
