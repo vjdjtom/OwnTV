@@ -1,5 +1,7 @@
 package app.megatv.ui
 
+import androidx.compose.foundation.background
+
 import androidx.compose.ui.viewinterop.AndroidView
 
 import androidx.compose.foundation.layout.height
@@ -28,12 +30,13 @@ import tv.own.owntv.R
 var email by remember { mutableStateOf("") }
 var senha by remember { mutableStateOf("") }
 var estado by remember { mutableStateOf("") }
+    val mensagens = listOf(stringResource(R.string.megatv_msg_entre), stringResource(R.string.megatv_msg_premium), stringResource(R.string.megatv_msg_nao_encontrado), stringResource(R.string.megatv_msg_algo), stringResource(R.string.megatv_msg_trailer_sim), stringResource(R.string.megatv_msg_trailer_nao), stringResource(R.string.megatv_msg_feito))
     var itens by remember { mutableStateOf(listOf<Triple<String,String,String>>()) }
 val scope = rememberCoroutineScope()
 fun chamar(bloco: () -> MegaTVApi.Resposta) {
 scope.launch {
 val r = withContext(Dispatchers.IO) { runCatching { bloco() }.getOrNull() }
-estado = if (r == null) "" else r.codigo.toString() + r.corpo.take(600)
+estado = if (r == null) mensagens[3] else resumoAmigavel(r, mensagens)
             itens = runCatching {
                 val raiz = JSONObject(r?.corpo ?: "{}")
                 val arr: JSONArray = listOf("items","results","profiles","perfis","data","games").firstNotNullOfOrNull { raiz.optJSONArray(it) } ?: JSONArray()
@@ -44,7 +47,7 @@ estado = if (r == null) "" else r.codigo.toString() + r.corpo.take(600)
                 }
             }.getOrDefault(emptyList())
 } }
-Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
+Column(Modifier.fillMaxSize().background(Color(0xFF050818)).verticalScroll(rememberScrollState()).padding(16.dp)) {
 Text(stringResource(R.string.megatv_conta))
 Text(stringResource(R.string.megatv_email)); BasicTextField(email, { email = it })
 Text(stringResource(R.string.megatv_senha)); BasicTextField(senha, { senha = it },
@@ -75,3 +78,31 @@ itens.forEach { item ->
 Button(onClick = onClose) {
 Text(stringResource(R.string.megatv_fechar)) }
 } }
+
+private fun resumoAmigavel(r: MegaTVApi.Resposta, msgs: List<String>): String {
+    val corpo = r.corpo.trim()
+    if (corpo.startsWith("<")) return when (r.codigo) {
+        401 -> msgs[0]
+        403 -> msgs[1]
+        404 -> msgs[2]
+        else -> msgs[3]
+    }
+    return try {
+        val j = org.json.JSONObject(corpo)
+        val erro = j.optString("error")
+        if (erro == "premium_required") return msgs[1]
+        val msg = j.optString("message")
+        if (msg.isNotBlank()) return msg
+        val titulo = j.optString("title").ifBlank { j.optString("name") }
+        if (titulo.isNotBlank()) {
+            val sinopse = j.optString("overview")
+            val videos = j.optJSONObject("videos")?.optJSONArray("results")
+            val trailer = if (videos != null && videos.length() > 0) msgs[4] else msgs[5]
+            return listOf(titulo, sinopse, trailer).filter { it.isNotBlank() }.joinToString("\n\n")
+        }
+        if (erro.isNotBlank()) return msgs[3]
+        if (r.codigo in 200..399) msgs[6] else msgs[3]
+    } catch (e: Exception) {
+        if (r.codigo in 200..399) msgs[6] else msgs[3]
+    }
+}

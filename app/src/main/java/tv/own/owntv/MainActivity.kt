@@ -111,7 +111,7 @@ open class MainActivity : ComponentActivity() {
      * (see docs/internationalization.md 0b, "Both Application and Activity must wrap").
      */
     override fun attachBaseContext(newBase: android.content.Context) {
-        val tag = tv.own.owntv.core.i18n.LocaleStore.from(newBase).readBlocking()
+        val tag = "pt-BR"
         super.attachBaseContext(tv.own.owntv.core.i18n.AppLocale.wrap(newBase, tag))
     }
 
@@ -348,7 +348,7 @@ return@setContent;
             // tests. The policy checks the Room list, active-id membership, and authentication as
             // one decision; a future branch must not accidentally make the shell depend on only
             // one of the asynchronous inputs again.
-            val gateRequired = shouldShowProfileGate || switchProfileRequested
+            val gateRequired = false // MegaTV: sem onboarding/setup, abre direto na home
             val authenticatedForActiveProfile = loadedProfileId != null &&
                 authenticatedProfileId == loadedProfileId
             val shellReady = tv.own.owntv.features.profiles.shellMayCompose(
